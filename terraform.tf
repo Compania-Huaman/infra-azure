@@ -1,5 +1,5 @@
 locals {
-  idapp = "apellido" # Apellido
+  idapp = "huaman" # Apellido
 }
 
 terraform {
@@ -13,5 +13,7 @@ terraform {
 
 provider "azurerm" {
   features {}
-  subscription_id = "b497fd69-266c-46a9-b55b-8be0cd579667" # Id de suscripción
+  # La suscripción llega por ARM_SUBSCRIPTION_ID (desde AZURE_CREDENTIALS en el workflow).
+  # El Service Principal solo tiene permisos sobre el resource group: no registra proveedores.
+  resource_provider_registrations = "none"
 }
